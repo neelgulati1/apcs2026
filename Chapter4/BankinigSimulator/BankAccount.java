@@ -32,14 +32,35 @@ public class BankAccount
            this.balance = BankAccount.MIN_BALANCE; 
        this.transactionCount = 0;
     }
+    
+    public double getBalance() {
+        return this.balance;
+    }
+    
+    
     // withdrawn the given amount
-    public boolean withdrawAmount(double amount) {
+    // mutator method
+    public boolean withdraw(double amount) {
            if (balance >= amount) {
                balance -= amount;
                transactionCount++;
                return true;
            }
-           else
-               return false;
+           return false;
        }
+       
+    // adds interest to the accouunt balance - mutator method
+    public void applyInterest(double annualRate, int month) {
+        double monthlyRate = (annualRate/100.0) / 12.0;
+        for (int m = 1; m <= month; m++) {
+            this.balance += this.balance * monthlyRate;
+        }
+    }
+    
+    // toString method is teruned when you try to print a BankAccount object
+    public String toString() {
+        return "Account: " + this.accountHolder + " | Balance: $" + 
+            String.format("%.2f", this.balance) + " | Transactions: " + this.transactionCount;
+    }
+    
 }
